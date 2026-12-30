@@ -1,0 +1,28 @@
+[package]
+name = "quinn"
+version = "0.11.12"
+edition = "2021"
+rust-version = "1.85"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+"ring" = ["proto/ring"]
+"runtime-tokio" = ["tokio/time", "tokio/rt", "tokio/net"]
+"rustls-ring" = ["dep:rustls", "ring", "proto/rustls-ring", "proto/ring"]
+
+[dependencies]
+bytes = { version = "1" }
+pin-project-lite = { version = "0.2" }
+proto = { version = "0.11.18", default-features = false, package = "quinn-proto", path = "../quinn-proto" }
+rustc-hash = { version = "2" }
+rustls = { version = "0.23.5", features = ["std"], optional = true, default-features = false }
+thiserror = { version = "2.0.3" }
+tokio = { version = "1.28.1", features = ["sync"], path = "../tokio" }
+tracing = { version = "0.1.10", default-features = false }
+udp = { version = "0.5", features = ["tracing"], default-features = false, package = "quinn-udp", path = "../quinn-udp" }
+
+[target.'cfg(not(all(target_family = "wasm", target_os = "unknown")))'.dependencies]
+socket2 = { version = ">=0.5, <0.7" }

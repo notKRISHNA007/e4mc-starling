@@ -1,0 +1,40 @@
+id = "e4mc_starling"
+name = "E4mc-starling"
+version = "0.1.0"
+description = "Open a LAN world to the internet through an e4mc relay."
+authors = []
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+side = "client"
+api = "0.2"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "e8f7d1528fd3384287110e52b62f770e0bae0df6"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
+
+# Open to LAN, /publish and /unpublish all pass through apply_publish with the change pending.
+[[native.mixin]]
+id = "publish"
+target = "sunrise_gameplay::game::server_side::integrated::crate::game::ServerGame<'_>::apply_publish"
+kind = "HEAD"
+helper = "src/mixins/publish.rs"
+bindings = [{ name = "game", ty = "&crate::game::ServerGame<'_>", value = "&*self" }]
+
+# Starling 0.9.3's builder drops every re-export named `..._tests` from the copied crate, but `game_tests`
+# is a normal module of the game, and without it the `publish` hook does not compile. This gives it back.
+[[native.module]]
+id = "game_tests"
+file = "crates/sunrise-gameplay/src/game/server_side.rs"
+name = "game_tests"
+source = "src/mixins/game_tests.rs"
+visibility = "pub"
+
+# "entity pass is lifted": every save asks this. Another thread's entity pass lasts moments, so wait
+# for it briefly instead of failing the save, which closes the world.
+[[native.mixin]]
+id = "save_waits_for_entities"
+target = "sunrise_gameplay_common::game::autosave::crate::game::CommonGame<'_>::admit_entity_save"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/save_waits_for_entities.rs"

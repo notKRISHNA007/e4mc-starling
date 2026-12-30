@@ -1,0 +1,26 @@
+[package]
+name = "quinn-proto"
+version = "0.11.19"
+edition = "2021"
+rust-version = "1.85"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+"ring" = ["dep:ring"]
+"rustls-ring" = ["dep:rustls", "rustls?/ring", "ring"]
+
+[dependencies]
+bytes = { version = "1" }
+lru-slab = { version = "0.1.2", path = "../lru-slab" }
+rand = { version = "0.10.1", path = "../rand" }
+rand_pcg = { version = "0.10", path = "../rand_pcg" }
+ring = { version = "0.17", optional = true }
+rustc-hash = { version = "2" }
+rustls = { version = "0.23.5", features = ["std"], optional = true, default-features = false }
+slab = { version = "0.4.6", path = "../slab" }
+thiserror = { version = "2.0.3" }
+tinyvec = { version = "1.1", features = ["alloc", "alloc"], path = "../tinyvec" }
+tracing = { version = "0.1.10", default-features = false }

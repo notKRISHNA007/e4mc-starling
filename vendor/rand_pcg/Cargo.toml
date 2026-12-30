@@ -1,0 +1,14 @@
+[package]
+name = "rand_pcg"
+version = "0.10.2"
+edition = "2024"
+rust-version = "1.85"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+
+[dependencies]
+rand_core = { version = "0.10", path = "../rand_core" }

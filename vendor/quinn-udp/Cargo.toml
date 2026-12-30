@@ -1,0 +1,18 @@
+[package]
+name = "quinn-udp"
+version = "0.5.16"
+edition = "2021"
+rust-version = "1.85"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+
+[dependencies]
+libc = { version = "0.2.158" }
+tracing = { version = "0.1.10", optional = true, default-features = false }
+
+[target.'cfg(not(all(target_family = "wasm", target_os = "unknown")))'.dependencies]
+socket2 = { version = ">=0.5, <0.7" }

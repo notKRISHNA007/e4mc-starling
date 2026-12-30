@@ -1,0 +1,10 @@
+[package]
+name = "lru-slab"
+version = "0.1.3"
+edition = "2021"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]

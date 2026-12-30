@@ -1,0 +1,11 @@
+[package]
+name = "rand_core"
+version = "0.10.1"
+edition = "2024"
+rust-version = "1.85"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]

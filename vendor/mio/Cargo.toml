@@ -1,0 +1,16 @@
+[package]
+name = "mio"
+version = "1.2.4"
+edition = "2021"
+build = false
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+net = []
+os-ext = ["os-poll"]
+os-poll = []
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
