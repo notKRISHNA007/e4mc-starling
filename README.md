@@ -54,12 +54,13 @@ The file is `config/e4mc_starling/e4mc.toml`.
 
 - Anyone who has the address can try to join. Share it only with people you trust, or turn on the whitelist.
 - The whitelist and bans go by name only.
+- If you host with an Ely.by account, the world runs in offline mode, so Ely.by and offline players can join. Names are not verified: anyone with the address can join under any name, including a whitelisted one.
 - Your world's traffic goes through an e4mc relay.
 - Dialtone, the direct connection option in the original, is not supported.
 
 ## Version
 
-0.1.0, made for Starling 0.9.3.
+0.1.1, made for Starling 0.9.3.
 
 ## Credits and license
 

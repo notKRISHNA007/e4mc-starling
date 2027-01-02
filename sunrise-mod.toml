@@ -1,6 +1,6 @@
 id = "e4mc_starling"
 name = "E4mc-starling"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open a LAN world to the internet through an e4mc relay."
 authors = []
 # A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
@@ -38,3 +38,22 @@ target = "sunrise_gameplay_common::game::autosave::crate::game::CommonGame<'_>::
 kind = "HEAD"
 cancellable = true
 helper = "src/mixins/save_waits_for_entities.rs"
+
+# An Ely.by host opens an offline-mode world. The account is noted on the window's side (a HEAD row,
+# as `open_integrated` logs, which rules out rows that rewrite its body), then applied on the server's.
+[[native.mixin]]
+id = "ely_host"
+target = "sunrise_client_gameplay::game::client_side::integrated_client::crate::game::ClientGame<'_>::open_integrated"
+kind = "HEAD"
+helper = "src/mixins/ely_host.rs"
+
+[[native.mixin]]
+id = "ely_offline_lan"
+target = "sunrise_gameplay::game::server_side::integrated::serve_inner"
+kind = "MODIFY_ARG"
+selector = "server.run_integrated"
+require = 1
+ordinal = 0
+argument = 0
+helper = "src/mixins/ely_offline_lan.rs"
+bindings = [{ name = "launch", ty = "Launch", value = "$value" }]

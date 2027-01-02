@@ -12,6 +12,7 @@ use mod_api::{
 };
 use mod_api::text::TextClick;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use tunnel::Event;
 
@@ -44,6 +45,19 @@ static STATE: std::sync::LazyLock<Mutex<State>> = std::sync::LazyLock::new(Defau
 
 fn state() -> MutexGuard<'static, State> {
     STATE.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// Whether the world being loaded belongs to an Ely.by account.
+static ELY_HOST: AtomicBool = AtomicBool::new(false);
+
+/// From the `ely_host` hook, as the window starts to load a world.
+pub fn set_ely_host(ely: bool) {
+    ELY_HOST.store(ely, Ordering::Relaxed);
+}
+
+/// From the `ely_offline_lan` hook, on the server thread that loads it.
+pub fn ely_host() -> bool {
+    ELY_HOST.load(Ordering::Relaxed)
 }
 
 /// From the `publish` hook: the world is open to LAN on `port`.
